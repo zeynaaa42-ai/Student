@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>نظام إدارة نتائج الطلاب | Student Results Management System</title>
+  
+  <!-- Bootstrap 5 RTL CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css">
+  
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  
+  <!-- Google Fonts: Cairo -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Top Navigation Bar -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-primary-custom shadow-sm sticky-top">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2 fw-bold" href="#">
+        <i class="bi bi-mortarboard-fill fs-3 text-warning"></i>
+        <span>نظام إدارة نتائج الطلاب</span>
+      </a>
+      <span class="navbar-text text-light small d-none d-sm-inline">
+        <i class="bi bi-shield-check text-success ms-1"></i> Student Results Management System
+      </span>
+    </div>
+  </nav>
+
+  <!-- Main Content Container -->
+  <main class="container my-4 my-lg-5">
+    
+    <!-- Hero / Header Section -->
+    <header class="dashboard-header mb-4 p-4 rounded-4 shadow-sm bg-white border">
+      <div class="row align-items-center g-3">
+        <div class="col-md-8">
+          <div class="d-flex align-items-center gap-3">
+            <div class="header-icon-box text-white bg-primary rounded-3 d-flex align-items-center justify-content-center">
+              <i class="bi bi-person-lines-fill fs-2"></i>
+            </div>
+            <div>
+              <h1 class="h3 fw-bold mb-1 text-slate-800">نظام إدارة نتائج الطلاب ولجنة الرأفة</h1>
+              <p class="text-muted mb-0">لوحة تحكم إلكترونية متقدمة لتسجيل بيانات الطلاب وحساب المتوسطات وتطبيق لوائح الرأفة بدقة عالية.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 text-md-start">
+          <div class="badge bg-light text-primary border border-primary-subtle px-3 py-2 fs-6 rounded-pill">
+            <i class="bi bi-clock-history me-1"></i> العام الدراسي 2026 - 2027
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Quick Stats Cards -->
+    <section class="row g-3 mb-4" aria-label="الإحصائيات السريعة">
+      <div class="col-sm-6 col-lg-3">
+        <div class="card stat-card border-0 shadow-sm rounded-4 h-100">
+          <div class="card-body d-flex align-items-center gap-3">
+            <div class="stat-icon bg-blue-subtle text-primary rounded-3">
+              <i class="bi bi-people-fill fs-3"></i>
+            </div>
+            <div>
+              <span class="text-muted small fw-medium d-block">إجمالي الطلاب</span>
+              <h3 class="fw-bold mb-0 text-slate-800" id="statTotalStudents">0</h3>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-sm-6 col-lg-3">
+        <div class="card stat-card border-0 shadow-sm rounded-4 h-100">
+          <div class="card-body d-flex align-items-center gap-3">
+            <div class="stat-icon bg-emerald-subtle text-success rounded-3">
+              <i class="bi bi-check-circle-fill fs-3"></i>
+            </div>
+            <div>
+              <span class="text-muted small fw-medium d-block">الطلاب الناجحون (≥50)</span>
+              <h3 class="fw-bold mb-0 text-slate-800" id="statPassedStudents">0</h3>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-sm-6 col-lg-3">
+        <div class="card stat-card border-0 shadow-sm rounded-4 h-100">
+          <div class="card-body d-flex align-items-center gap-3">
+            <div class="stat-icon bg-amber-subtle text-warning rounded-3">
+              <i class="bi bi-heart-pulse-fill fs-3"></i>
+            </div>
+            <div>
+              <span class="text-muted small fw-medium d-block">مستحقو الرأفة (40-49)</span>
+              <h3 class="fw-bold mb-0 text-slate-800" id="statStrugglingStudents">0</h3>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-sm-6 col-lg-3">
+        <div class="card stat-card border-0 shadow-sm rounded-4 h-100">
+          <div class="card-body d-flex align-items-center gap-3">
+            <div class="stat-icon bg-purple-subtle text-indigo rounded-3">
+              <i class="bi bi-bar-chart-fill fs-3"></i>
+            </div>
+            <div>
+              <span class="text-muted small fw-medium d-block">أعلى متوسط</span>
+              <h3 class="fw-bold mb-0 text-slate-800" id="statTopAverage">-</h3>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Global Alerts Container (Error & Success Boxes) -->
+    <section class="mb-4" aria-label="صندوق التنبيهات والرسائل">
+      <!-- Error Message Box -->
+      <div id="errorMessageContainer" class="alert alert-danger alert-dismissible fade show shadow-sm rounded-4 d-none" role="alert">
+        <div class="d-flex align-items-center gap-2">
+          <i class="bi bi-exclamation-triangle-fill fs-4 flex-shrink-0"></i>
+          <div>
+            <strong class="d-block mb-1">تنبيه: حدث خطأ في البيانات!</strong>
+            <span id="errorMessageText">يرجى التأكد من صحة المدخلات.</span>
+          </div>
+        </div>
+        <button type="button" class="btn-close" id="closeErrorBtn" aria-label="إغلاق"></button>
+      </div>
+
+      <!-- Success Message Box -->
+      <div id="successMessageContainer" class="alert alert-success alert-dismissible fade show shadow-sm rounded-4 d-none" role="alert">
+        <div class="d-flex align-items-center gap-2">
+          <i class="bi bi-check-circle-fill fs-4 flex-shrink-0"></i>
+          <div>
+            <strong class="d-block mb-1">تمت العملية بنجاح!</strong>
+            <span id="successMessageText">تمت إضافة بيانات الطالب بنجاح إلى النظام.</span>
+          </div>
+        </div>
+        <button type="button" class="btn-close" id="closeSuccessBtn" aria-label="إغلاق"></button>
+      </div>
+    </section>
+
+    <!-- Main Workspace: Form & Operations -->
+    <div class="row g-4">
+      
+      <!-- Student Entry Form Card (Column 1) -->
+      <div class="col-lg-5">
+        <div class="card border-0 shadow-sm rounded-4 h-100">
+          <div class="card-header bg-white border-bottom py-3 px-4 rounded-top-4">
+            <div class="d-flex align-items-center gap-2">
+              <i class="bi bi-person-plus-fill text-primary fs-5"></i>
+              <h2 class="h5 fw-bold mb-0 text-slate-800">إضافة طالب جديد</h2>
+            </div>
+          </div>
+          
+          <div class="card-body p-4">
+            <form id="studentForm" novalidate>
+              
+              <!-- Student Name -->
+              <div class="mb-3">
+                <label for="studentName" class="form-label fw-semibold text-slate-700">
+                  <i class="bi bi-person me-1 text-primary"></i> اسم الطالب <span class="text-danger">*</span>
+                </label>
+                <div class="input-group">
+                  <span class="input-group-text bg-light border-end-0 text-muted"><i class="bi bi-fonts"></i></span>
+                  <input type="text" class="form-control border-start-0" id="studentName" placeholder="أدخل اسم الطالب ثلاثي أو رباعي" required autocomplete="off">
+                </div>
+                <div class="form-text small text-muted">اسم الطالب إلزامي ولا يمكن تركه فارغاً.</div>
+              </div>
+
+              <!-- Subject 1 Grade -->
+              <div class="mb-3">
+                <label for="subject1" class="form-label fw-semibold text-slate-700">
+                  <i class="bi bi-journal-bookmark me-1 text-primary"></i> درجة المادة الأولى (0 - 100) <span class="text-danger">*</span>
+                </label>
+                <div class="input-group">
+                  <span class="input-group-text bg-light border-end-0 text-muted"><i class="bi bi-1-circle"></i></span>
+                  <input type="number" class="form-control border-start-0" id="subject1" placeholder="مثال: 85" min="0" max="100" step="any" required>
+                </div>
+              </div>
+
+              <!-- Subject 2 Grade -->
+              <div class="mb-3">
+                <label for="subject2" class="form-label fw-semibold text-slate-700">
+                  <i class="bi bi-journal-bookmark me-1 text-primary"></i> درجة المادة الثانية (0 - 100) <span class="text-danger">*</span>
+                </label>
+                <div class="input-group">
+                  <span class="input-group-text bg-light border-end-0 text-muted"><i class="bi bi-2-circle"></i></span>
+                  <input type="number" class="form-control border-start-0" id="subject2" placeholder="مثال: 78" min="0" max="100" step="any" required>
+                </div>
+              </div>
+
+              <!-- Subject 3 Grade -->
+              <div class="mb-3">
+                <label for="subject3" class="form-label fw-semibold text-slate-700">
+                  <i class="bi bi-journal-bookmark me-1 text-primary"></i> درجة المادة الثالثة (0 - 100) <span class="text-danger">*</span>
+                </label>
+                <div class="input-group">
+                  <span class="input-group-text bg-light border-end-0 text-muted"><i class="bi bi-3-circle"></i></span>
+                  <input type="number" class="form-control border-start-0" id="subject3" placeholder="مثال: 92" min="0" max="100" step="any" required>
+                </div>
+              </div>
+
+              <!-- Attendance Percentage -->
+              <div class="mb-4">
+                <label for="attendance" class="form-label fw-semibold text-slate-700">
+                  <i class="bi bi-calendar-check me-1 text-primary"></i> نسبة الحضور % (0 - 100) <span class="text-danger">*</span>
+                </label>
+                <div class="input-group">
+                  <span class="input-group-text bg-light border-end-0 text-muted"><i class="bi bi-percent"></i></span>
+                  <input type="number" class="form-control border-start-0" id="attendance" placeholder="مثال: 95" min="0" max="100" step="any" required>
+                </div>
+                <div class="form-text small text-muted">نسبة الحضور التراكمية للطالب خلال الفصل.</div>
+              </div>
+
+              <!-- Action Buttons -->
+              <div class="d-flex flex-column flex-sm-row gap-2 pt-2 border-top">
+                <button type="button" id="addStudentBtn" class="btn btn-primary fw-bold px-4 py-2 rounded-3 flex-grow-1 shadow-sm">
+                  <i class="bi bi-plus-circle-fill me-1"></i> إضافة طالب
+                </button>
+                <button type="button" id="resetFormBtn" class="btn btn-outline-secondary fw-semibold px-3 py-2 rounded-3">
+                  <i class="bi bi-arrow-counterclockwise me-1"></i> إعادة ضبط
+                </button>
+              </div>
+
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- Students Table Card (Column 2) -->
+      <div class="col-lg-7">
+        <div class="card border-0 shadow-sm rounded-4 h-100 d-flex flex-column">
+          <div class="card-header bg-white border-bottom py-3 px-4 rounded-top-4 d-flex justify-content-between align-items-center flex-wrap gap-2">
+            <div class="d-flex align-items-center gap-2">
+              <i class="bi bi-table text-primary fs-5"></i>
+              <h2 class="h5 fw-bold mb-0 text-slate-800">قائمة الطلاب المسجلين</h2>
+            </div>
+            <div class="d-flex align-items-center gap-2">
+              <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-3 py-2 fw-bold" id="studentsCountBadge">
+                عدد الطلاب: 0
+              </span>
+            </div>
+          </div>
+
+          <div class="card-body p-0 flex-grow-1">
+            <div class="table-responsive">
+              <table class="table table-hover align-middle mb-0 text-center custom-table" id="studentsTable">
+                <thead class="table-light text-slate-700">
+                  <tr>
+                    <th scope="col" class="py-3 px-2">#</th>
+                    <th scope="col" class="py-3 px-3 text-start">اسم الطالب</th>
+                    <th scope="col" class="py-3 px-2">مادة 1</th>
+                    <th scope="col" class="py-3 px-2">مادة 2</th>
+                    <th scope="col" class="py-3 px-2">مادة 3</th>
+                    <th scope="col" class="py-3 px-2">الحضور</th>
+                    <th scope="col" class="py-3 px-2">المتوسط</th>
+                    <th scope="col" class="py-3 px-2">الحالة</th>
+                    <th scope="col" class="py-3 px-2">إجراء</th>
+                  </tr>
+                </thead>
+                <tbody id="studentsTableBody">
+                  <!-- Empty State Row (default) -->
+                  <tr id="emptyTableState">
+                    <td colspan="9" class="py-5 text-center text-muted">
+                      <div class="py-4">
+                        <i class="bi bi-folder-x fs-1 text-secondary opacity-50 d-block mb-2"></i>
+                        <h6 class="fw-bold text-secondary mb-1">لا يوجد طلاب مسجلون حتى الآن</h6>
+                        <p class="small text-muted mb-0">قم بإدخال بيانات الطالب من النموذج المقابل ثم اضغط "إضافة طالب".</p>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          
+          <div class="card-footer bg-light-subtle py-2 px-4 rounded-bottom-4 border-top text-muted small d-flex justify-content-between align-items-center">
+            <span><i class="bi bi-info-circle me-1"></i> يتم حساب المتوسط التراكمي بدقة منزلتين عشريتين.</span>
+            <span class="badge bg-light text-dark border">نطاق الرأفة: [40 - 49]</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Grace Committee Section (قسم لجنة الرأفة) -->
+    <section class="mt-5" aria-label="قسم لجنة الرأفة">
+      <div class="card border-0 shadow-sm rounded-4 overflow-hidden grace-card">
+        
+        <!-- Header with Action -->
+        <div class="card-header grace-header py-3 px-4 text-white d-flex flex-wrap justify-content-between align-items-center gap-3">
+          <div class="d-flex align-items-center gap-3">
+            <div class="grace-badge-icon bg-white text-warning rounded-circle d-flex align-items-center justify-content-center shadow-sm">
+              <i class="bi bi-award-fill fs-4"></i>
+            </div>
+            <div>
+              <h2 class="h5 fw-bold mb-0">لجنة الرأفة الأكاديمية (Grace Committee)</h2>
+              <p class="small text-white-50 mb-0">معالجة أوضاع الطلاب المتعثرين بمتوسط بين 40 و 49 وفق القواعد المنظمة.</p>
+            </div>
+          </div>
+          
+          <div>
+            <button type="button" id="activateGraceBtn" class="btn btn-warning text-dark fw-bold px-4 py-2 rounded-3 shadow-sm" disabled>
+              <i class="bi bi-magic me-1"></i> تفعيل لجنة الرأفة
+            </button>
+          </div>
+        </div>
+
+        <!-- Details & Instructions -->
+        <div class="card-body p-4 bg-white">
+          <div class="alert alert-light border border-warning-subtle rounded-3 p-3 mb-4 d-flex align-items-center gap-3">
+            <i class="bi bi-info-square-fill text-warning fs-3 flex-shrink-0"></i>
+            <div class="small text-slate-700">
+              <strong>قواعد عمل لجنة الرأفة:</strong>
+              يتم استخراج الطلاب الذين يقع متوسط درجاتهم بين <strong>40 و 49</strong> (شاملاً الحدين) باستخدام <code>filter</code>، 
+              ثم إضافة <strong>5 درجات</strong> إلى متوسط كل طالب متعثر باستخدام <code>map</code> (بحد أقصى 100)، 
+              ثم حساب المتوسط العام للطلاب المتعثرين بعد الرأفة باستخدام <code>reduce</code>.
+            </div>
+          </div>
+
+          <!-- Report Display Container -->
+          <div id="graceReportSection">
+            <!-- Initial placeholder before activation -->
+            <div id="graceInitialPlaceholder" class="text-center py-4 border border-dashed rounded-3 bg-light">
+              <i class="bi bi-clipboard2-pulse fs-1 text-muted d-block mb-2"></i>
+              <h6 class="fw-bold text-slate-700">تقرير لجنة الرأفة بانتظار التفعيل</h6>
+              <p class="text-muted small mb-0">سجل طلابك أولاً، ثم اضغط على زر "تفعيل لجنة الرأفة" لاستخراج التقرير الأكاديمي الشامل.</p>
+            </div>
+
+            <!-- Dynamic Report Content Inserted Here -->
+            <div id="graceReportContent" class="d-none"></div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer bg-white border-top py-4 mt-5 text-center text-muted">
+    <div class="container">
+      <div class="row align-items-center g-2">
+        <div class="col-md-6 text-md-start">
+          <span class="fw-semibold text-slate-700">نظام إدارة نتائج الطلاب (Student Results Management System)</span>
+          <p class="small text-muted mb-0">تم البناء باستخدام HTML5 • CSS3 • Bootstrap 5 RTL • JavaScript ES6 (OOP)</p>
+        </div>
+        <div class="col-md-6 text-md-end">
+          <span class="badge bg-secondary-subtle text-secondary px-3 py-2 rounded-pill">
+            <i class="bi bi-code-slash me-1"></i> OOP & Array Methods (Filter, Map, Reduce)
+          </span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap 5 Bundle JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Main ES6 JavaScript -->
+  <script src="js/main.js"></script>
+</body>
+</html>
